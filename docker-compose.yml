@@ -1,0 +1,40 @@
+services:
+  cloak-mcp:
+    container_name: cloak-mcp
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PLAYWRIGHT_MCP_VERSION: ${PLAYWRIGHT_MCP_VERSION:-0.0.75}
+    image: cloak-mcp:latest
+    restart: unless-stopped
+    shm_size: 2gb
+    environment:
+      PROFILE_NAME: ${PROFILE_NAME:-default}
+      VIEWER: ${VIEWER:-none}
+      HEADLESS: ${HEADLESS:-auto}
+      MCP_PORT: ${MCP_PORT:-8931}
+      NOVNC_PORT: ${NOVNC_PORT:-6080}
+      VNC_PORT: ${VNC_PORT:-5900}
+      XVFB_WHD: ${XVFB_WHD:-1920x1080x24}
+      PLAYWRIGHT_MCP_VERSION: ${PLAYWRIGHT_MCP_VERSION:-0.0.75}
+      PLAYWRIGHT_MCP_CAPS: ${PLAYWRIGHT_MCP_CAPS:-}
+      PLAYWRIGHT_MCP_SHARED_BROWSER_CONTEXT: ${PLAYWRIGHT_MCP_SHARED_BROWSER_CONTEXT:-true}
+      PLAYWRIGHT_MCP_ALLOWED_HOSTS: ${PLAYWRIGHT_MCP_ALLOWED_HOSTS:-}
+      CLOAKBROWSER_BINARY_PATH: ${CLOAKBROWSER_BINARY_PATH:-}
+      ENABLE_CDP: ${ENABLE_CDP:-false}
+      CDP_PORT: ${CDP_PORT:-9222}
+      INSECURE_NO_SANDBOX: ${INSECURE_NO_SANDBOX:-false}
+      PROXY_SERVER: ${PROXY_SERVER:-}
+      NOVNC_PASSWORD: ${NOVNC_PASSWORD:-}
+      VNC_PASSWORD: ${VNC_PASSWORD:-}
+      TZ: ${TZ:-UTC}
+      LANG: ${LANG:-C.UTF-8}
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8931}:${MCP_PORT:-8931}"
+      - "127.0.0.1:${NOVNC_PORT:-6080}:${NOVNC_PORT:-6080}"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./profiles:/profiles
+      - ./outputs:/outputs
