@@ -24,6 +24,10 @@ The design keeps browser + MCP dependencies inside the container so host machine
 
 ## Fastest Path
 
+```bash
+git clone git@github.com:RabbITCybErSeC/cloak-mcp.git
+```
+
 For Docker:
 
 ```bash
