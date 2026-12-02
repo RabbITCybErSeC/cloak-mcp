@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 
 .PHONY: preflight docker-build docker-build-nocache docker-up docker-down docker-logs
-.PHONY: container-build container-run container-stop container-logs
+.PHONY: container-build container-run container-stop container-logs container run
 
 preflight:
 	./scripts/preflight.sh
@@ -26,6 +26,8 @@ container-build:
 
 container-run:
 	./scripts/container-run.sh
+
+container run: container-run
 
 container-stop:
 	./scripts/container-stop.sh
