@@ -62,6 +62,7 @@ fi
 args+=(cloak-mcp)
 
 container stop cloak-mcp >/dev/null 2>&1 || true
+container delete cloak-mcp >/dev/null 2>&1 || true
 container "${args[@]}"
 
 printf 'MCP endpoint: http://localhost:%s/mcp\n' "${MCP_PORT}"
