@@ -64,10 +64,12 @@ gen_vnc_password() {
   fi
 
   local generated
-  generated="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 16)"
+  generated="$(python3 -c 'import secrets, string; print("".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(8)))')"
   x11vnc -storepasswd "${generated}" "${out}" >/dev/null
   chmod 600 "${out}"
-  log "generated noVNC password: ${generated}"
+  install -m 600 /dev/null /run/secrets/novnc.password
+  printf '%s\n' "${generated}" > /run/secrets/novnc.password
+  log "To read the generated noVNC password, run: docker exec cloak-mcp cat /run/secrets/novnc.password"
 }
 
 mkdir -p /profiles /outputs /workspace /run/secrets /run/mcp /var/log/supervisor
