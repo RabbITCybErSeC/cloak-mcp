@@ -124,7 +124,7 @@ Edit `.env`:
 - `PROFILE_NAME=default`
 - `MCP_PORT=8931`
 - `NOVNC_PORT=6080`
-- `PLAYWRIGHT_MCP_VERSION=0.0.75`
+- `PLAYWRIGHT_MCP_VERSION=0.0.75` (build time; rebuild to change it)
 - `PLAYWRIGHT_MCP_CAPS=` (optional: `vision,pdf,devtools`)
 - `PLAYWRIGHT_MCP_SHARED_BROWSER_CONTEXT=true` (reuse one browser context across HTTP MCP clients)
 - `PLAYWRIGHT_MCP_ALLOWED_HOSTS=` (auto-fills localhost + port when empty)
@@ -148,7 +148,7 @@ Edit `.env`:
 - `PLAYWRIGHT_MCP_SHARED_BROWSER_CONTEXT=true` keeps HTTP clients on the same browser context so noVNC can monitor and reuse the active session.
 - `HEADLESS=auto` runs headless unless `VIEWER=novnc` is enabled.
 - noVNC mode runs a headed browser via `Xvfb + fluxbox + x11vnc + noVNC`.
-- If `NOVNC_PASSWORD` is unset, one is generated and printed once in logs. `VNC_PASSWORD` is still accepted as a legacy alias.
+- If neither `NOVNC_PASSWORD` nor its legacy alias `VNC_PASSWORD` is set, read the generated password with `docker exec cloak-mcp cat /run/secrets/novnc.password`.
 
 ## Troubleshooting
 

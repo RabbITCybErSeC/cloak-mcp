@@ -31,13 +31,15 @@ arch="$(uname -m)"
 info "host arch: ${arch}"
 
 if command -v docker >/dev/null 2>&1; then
-  if docker buildx imagetools inspect cloakhq/cloakbrowser:latest >/tmp/cloakbrowser-manifest.txt 2>/dev/null; then
-    if rg -q 'linux/arm64' /tmp/cloakbrowser-manifest.txt; then
+  manifest_file="$(mktemp)"
+  trap 'rm -f -- "${manifest_file}"' EXIT
+  if docker buildx imagetools inspect cloakhq/cloakbrowser:latest >"${manifest_file}" 2>/dev/null; then
+    if grep -q 'linux/arm64' "${manifest_file}"; then
       info "cloakbrowser image advertises linux/arm64"
     else
       warn "cloakbrowser image does not advertise linux/arm64; native Apple container on arm64 may fail"
     fi
-    if rg -q 'linux/amd64' /tmp/cloakbrowser-manifest.txt; then
+    if grep -q 'linux/amd64' "${manifest_file}"; then
       info "cloakbrowser image advertises linux/amd64"
     fi
   else
